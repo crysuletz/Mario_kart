@@ -13,10 +13,21 @@ class Car:
         """Construction des caractéristiques qui definissent 
         la voiture à un temps donné t"""
 
-        self.x = start_col * TILE_SIZE + TILE_SIZE // 2
-        self.y = start_row * TILE_SIZE + TILE_SIZE // 2
-        self.speed: float = 0.0
-        self.angle: float = 0.0
+        self.x = start_col * TILE_SIZE + TILE_SIZE // 2 #position en x (colonnes)
+        self.y = start_row * TILE_SIZE + TILE_SIZE // 2 #position en y (lignes)
+
+        self.vx: float = 0.0 # vitesse en x (colonnes)
+        self.vy: float = 0.0 # vitesse en y (lignes)
+
+        self.speed: float = 0.0 # vitesse initiale
+        self.angle: float = 90 # angle initiale
+        self.dernier_checkpoint = (start_col, start_row)   # derniere position de la voiture 
+        self.terrain: str = "road" 
+        
+        self.boost_actif = False
+        self.debut_boost = 0
+        self.duree_boost = 2000
+
         self.sprite1 = self.build_sprite1()
         self.sprite2 = self.build_sprite2()
 
@@ -24,13 +35,23 @@ class Car:
         
         """Définition de l'accélération de la voiture"""
 
-        self.speed += CAR_ACCELERATION #*math.exp(-frottement)
+        angle_rad = math.radians(self.angle)
+
+        self.vx += CAR_ACCELERATION * math.sin(angle_rad) * FROTTEMENT_AIR
+        self.vy -= CAR_ACCELERATION * math.cos(angle_rad) * FROTTEMENT_AIR
+
+        self.speed = math.hypot(self.vx, self.vy)
 
     def freinage(self) -> None :
 
         """Définition de la décéleration de la voiture"""
     
-        self.speed -= CAR_ACCELERATION #*math.exp(-frottement)
+        angle_rad = math.radians(self.angle)
+
+        self.vx -= CAR_ACCELERATION * math.sin(angle_rad) * FROTTEMENT_AIR
+        self.vy += CAR_ACCELERATION * math.cos(angle_rad) * FROTTEMENT_AIR
+
+        self.speed = math.hypot(self.vx, self.vy)
 
     def tourner_gauche(self) -> None:
 
@@ -44,14 +65,56 @@ class Car:
             
         self.angle += CAR_ORIENTATION
 
+    def frottement_transversal(self, frottement) -> None:
+
+        """ Frottement transversale pour gerer le dérapage de la voiture """
+        angle_rad = math.radians(self.angle)
+
+        # Vecteur unitaire transversal
+        ex = math.cos(angle_rad)
+        ey = math.sin(angle_rad)
+
+        # Projection de la vitesse sur l'axe transversal
+        vitesse_perpendiculaire = self.vx * ex + self.vy * ey
+
+        
+        self.vx -= frottement * vitesse_perpendiculaire * ex
+        self.vy -= frottement * vitesse_perpendiculaire * ey
+
     def update_position(self) -> None:
 
-        """Definition de la position de la voiture en y"""
+        """Definition de la position de la voiture"""
 
         angle_rad = math.radians(self.angle)
 
-        self.x += self.speed * math.sin(angle_rad)
-        self.y -= self.speed * math.cos(angle_rad)
+        # Application du frottement transversal
+        self.frottement_transversal(frottement)
+
+        # Actualisation de la vitesse
+        self.speed = math.hypot(self.vx, self.vy)
+
+        # Actualisation de la position
+        self.x += self.vx
+        self.y += self.vy
+
+    def boost_voiture(self) -> None :
+        
+        """Fais accélérer les voitures quand elle passe sur une case Boost"""
+
+        self.boost_actif = True 
+        self.debut_boost = pygame.time.get_ticks() # fonction de Pygame qui renvoie le temps écoulé en millisecondes
+
+        if self.boost_actif:
+            if pygame.time.get_ticks() - self.debut_boost >= self.duree_boost:
+                self.boost_actif = False
+
+        if self.boost_actif:
+            self.x += self.vx * 1.5
+            self.y += self.vy * 1.5
+
+        else:
+            self.x += self.vx
+            self.y += self.vy
 
     def build_sprite1(self) -> pygame.Surface:
 
