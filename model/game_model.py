@@ -130,8 +130,11 @@ class GameModel:
             elif theme == "Canyon":
                 car.update_position(FROTTEMENT_DESERT)
 
+            elif theme == "Glace":
+                car.update_position(FROTTEMENT_NEIGE)
+
         elif car.terrain == "ice":
-             car.update_position(FROTTEMENT_NEIGE)
+             car.update_position(FROTTEMENT_GLACE) 
 
     def check_obstacle(self, car) -> None:
         
