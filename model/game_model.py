@@ -1,4 +1,5 @@
-from constants import GameState, TILE_SIZE
+import math
+from constants import GameState, TILE_SIZE, TILE_SIZE, FROTTEMENT_BETON, FROTTEMENT_DESERT, FROTTEMENT_HERBE, FROTTEMENT_NEIGE
 from model.car import Car
 from model.circuit import Circuit
 from model.road_tile import RoadTile
@@ -45,8 +46,15 @@ class GameModel:
         
         """ Initialisation de la position des voitures au début de la course"""
         
-        self.car = Car(4, 10)
-        self.car2 = Car(3, 10)
+        theme = self.circuit_names[self.selected_circuit]
+
+        if theme == "Glace" : 
+            self.car = Car(7, 10)
+            self.car2 = Car(7, 11)
+
+        else :
+            self.car = Car(7, 9)
+            self.car2 = Car(7, 10)
 
     def good_side(self, tile_pos: tuple[int, int], band: list, direction: str) -> bool:
         """vrai si la case est du bon côté de la bande, dans le sens du circuit"""
@@ -99,14 +107,96 @@ class GameModel:
         self.check_car(1, self.car)
         self.check_car(2, self.car2)
 
+    def update_car(self,car) -> None :
+
+        """ Mise à jour de la position des voitures en fontion du terrain où elle se trouve
+        et prend en compte les frottements lié aux différents terrains"""
+        
+        theme = self.circuit_names[self.selected_circuit]
+        tile = self.circuit.get_tile_at_pixel(car.x, car.y)
+
+        if tile is None:
+            return
+        car.terrain = tile.terrain
+
+        if car.terrain == "road" :
+            car.update_position(FROTTEMENT_BETON)
+
+        elif car.terrain in ("grass", "dirt") :
+
+            if theme == "Campagne":
+                car.update_position(FROTTEMENT_HERBE)
+
+            elif theme == "Canyon":
+                car.update_position(FROTTEMENT_DESERT)
+
+        elif car.terrain == "ice":
+             car.update_position(FROTTEMENT_NEIGE)
+
+    def check_obstacle(self, car) -> None:
+        
+        """Vérifie qu"une fois sur un obstacle, la voiture retourne au point de départ"""
+
+        dans_lac = False
+        theme = self.circuit_names[self.selected_circuit]
+
+        if theme == "Campagne":
+
+            dx = (car.x - 606.5) / 67.5
+            dy = (car.y - 498.5) / 38.5
+
+            dans_lac = dx * dx + dy * dy <= 1
+
+        if theme == "Glace" :
+
+            dx = (car.x - 606.5) / 67.5
+            dy = (car.y - 498.5) / 38.5
+            
+            dans_lac = dx * dx + dy * dy <= 1
+        
+
+        # Retour au dernier checkpoint
+        if car.terrain == "void" or dans_lac:
+
+            col, row = car.dernier_checkpoint
+
+            car.x = col * TILE_SIZE + TILE_SIZE / 2
+            car.y = row * TILE_SIZE + TILE_SIZE / 2
+
+            car.vx = 0
+            car.vy = 0
+            car.speed = 0
+
+            car.boost_actif = False
+            car.terrain = "road"
+            car.ancienne_case = (col, row)
+
+     def check_boost(self, car) -> None:
+
+        """Vérifie qu"une fois sur la case BOOST, la voiture accélère"""
+
+        col = int(car.x // TILE_SIZE)
+        row = int(car.y // TILE_SIZE)
+
+        case = (col, row)
+
+        if case in self.circuit.boosts:
+            car.boost_voiture()                            
+            
     def update(self) -> None:
 
         """ Mis à jour de la position des voitures pendant la course """
 
         if self.state != GameState.RACING or self.circuit is None:
             return
-        self.car.update_position()
-        self.car2.update_position()
+        #position des voitures sur les boosts
+        self.check_boost(self.car)
+        self.check_boost(self.car2)
+
+        #postion des voitures sur les obstacles
+        self.check_obstacle(self.car)
+        self.check_obstacle(self.car2)
+        
         # on regarde si les voitures passent sur des checkpoints ou sur l'arrivée
         self.check_blocks()
         # si un joueur a gagne on passe à l'écran de victoire
