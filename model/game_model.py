@@ -1,5 +1,5 @@
 import math
-from constants import GameState, TILE_SIZE, TILE_SIZE, FROTTEMENT_BETON, FROTTEMENT_DESERT, FROTTEMENT_HERBE, FROTTEMENT_NEIGE
+from constants import GameState, TILE_SIZE, TILE_SIZE, FROTTEMENT_BETON, FROTTEMENT_DESERT, FROTTEMENT_HERBE, FROTTEMENT_NEIGE, FROTTEMENT_GLACE
 from model.car import Car
 from model.circuit import Circuit
 from model.road_tile import RoadTile
