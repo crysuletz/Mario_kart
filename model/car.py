@@ -1,7 +1,8 @@
 import pygame
 import math
 from constants import (
-    CAR_ACCELERATION, CAR_ORIENTATION, CAR_WIDTH, CAR_HEIGHT, TILE_SIZE
+    CAR_ACCELERATION, CAR_ORIENTATION, CAR_WIDTH, CAR_HEIGHT, TILE_SIZE,
+    FROTTEMENT_AIR, TRACTION_BETON, TRACTION_HERBE, TRACTION_DESERT, TRACTION_GLACE, TRACTION_NEIGE
 )
 
 
@@ -23,6 +24,8 @@ class Car:
         self.angle: float = 90 # angle initiale
         self.dernier_checkpoint = (start_col, start_row)   # derniere position de la voiture 
         self.terrain: str = "road" 
+        self.theme: str = "Campagne"
+        self.traction: float = 1.0 # traction initiale
         
         self.boost_actif = False
         self.debut_boost = 0
@@ -36,22 +39,74 @@ class Car:
         """Définition de l'accélération de la voiture"""
 
         angle_rad = math.radians(self.angle)
+        
+        if self.terrain == "road" : 
+        
+            self.vx += CAR_ACCELERATION * math.sin(angle_rad) * FROTTEMENT_AIR * TRACTION_BETON
+            self.vy -= CAR_ACCELERATION * math.cos(angle_rad) * FROTTEMENT_AIR * TRACTION_BETON
 
-        self.vx += CAR_ACCELERATION * math.sin(angle_rad) * FROTTEMENT_AIR
-        self.vy -= CAR_ACCELERATION * math.cos(angle_rad) * FROTTEMENT_AIR
+        elif self.terrain == "grass" or  self.terrain == "dirt" : 
 
-        self.speed = math.hypot(self.vx, self.vy)
+            if self.theme == "Campagne" : 
+                
+                self.vx += CAR_ACCELERATION * math.sin(angle_rad) * FROTTEMENT_AIR * TRACTION_HERBE
+                self.vy -= CAR_ACCELERATION * math.cos(angle_rad) * FROTTEMENT_AIR * TRACTION_HERBE
 
-    def freinage(self) -> None :
+            if self.theme == "Canyon" : 
+                            
+                self.vx += CAR_ACCELERATION * math.sin(angle_rad) * FROTTEMENT_AIR * TRACTION_DESERT
+                self.vy -= CAR_ACCELERATION * math.cos(angle_rad) * FROTTEMENT_AIR * TRACTION_DESERT
 
-        """Définition de la décéleration de la voiture"""
-    
+            if self.theme == "Glace" : 
+                            
+                self.vx += CAR_ACCELERATION * math.sin(angle_rad) * FROTTEMENT_AIR * TRACTION_NEIGE
+                self.vy -= CAR_ACCELERATION * math.cos(angle_rad) * FROTTEMENT_AIR * TRACTION_NEIGE
+        
+
+        elif self.terrain == "ice" : 
+                
+            self.vx += CAR_ACCELERATION * math.sin(angle_rad) * FROTTEMENT_AIR * TRACTION_GLACE
+            self.vy -= CAR_ACCELERATION * math.cos(angle_rad) * FROTTEMENT_AIR * TRACTION_GLACE
+        
+
+        self.speed = math.hypot(self.vx, self.vy) # norme du vecteur vitesse
+
+    def freinage(self) -> None:
+
+        """Définition de la déccélération de la voiture"""
+
         angle_rad = math.radians(self.angle)
-
-        self.vx -= CAR_ACCELERATION * math.sin(angle_rad) * FROTTEMENT_AIR
-        self.vy += CAR_ACCELERATION * math.cos(angle_rad) * FROTTEMENT_AIR
-
-        self.speed = math.hypot(self.vx, self.vy)
+                
+        if self.terrain == "road" : 
+                
+            self.vx -= CAR_ACCELERATION * math.sin(angle_rad) * FROTTEMENT_AIR * TRACTION_BETON
+            self.vy += CAR_ACCELERATION * math.cos(angle_rad) * FROTTEMENT_AIR * TRACTION_BETON
+        
+        elif self.terrain == "grass" or  self.terrain == "dirt" : 
+        
+            if self.theme == "Campagne" : 
+                        
+                self.vx -= CAR_ACCELERATION * math.sin(angle_rad) * FROTTEMENT_AIR * TRACTION_HERBE
+                self.vy += CAR_ACCELERATION * math.cos(angle_rad) * FROTTEMENT_AIR * TRACTION_HERBE
+        
+            if self.theme == "Canyon" : 
+                                    
+                self.vx -= CAR_ACCELERATION * math.sin(angle_rad) * FROTTEMENT_AIR * TRACTION_DESERT
+                self.vy += CAR_ACCELERATION * math.cos(angle_rad) * FROTTEMENT_AIR * TRACTION_DESERT
+        
+            if self.theme == "Glace" : 
+                                    
+                self.vx -= CAR_ACCELERATION * math.sin(angle_rad) * FROTTEMENT_AIR * TRACTION_NEIGE
+                self.vy += CAR_ACCELERATION * math.cos(angle_rad) * FROTTEMENT_AIR * TRACTION_NEIGE
+                
+        
+        elif self.terrain == "ice" : 
+                        
+            self.vx -= CAR_ACCELERATION * math.sin(angle_rad) * FROTTEMENT_AIR * TRACTION_GLACE
+            self.vy += CAR_ACCELERATION * math.cos(angle_rad) * FROTTEMENT_AIR * TRACTION_GLACE
+                
+        
+        self.speed = math.hypot(self.vx, self.vy) # norme du vecteur vitesse
 
     def tourner_gauche(self) -> None:
 
