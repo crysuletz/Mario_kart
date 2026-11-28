@@ -2,7 +2,7 @@ import pygame
 import math
 from constants import (
     CAR_ACCELERATION, CAR_ORIENTATION, CAR_WIDTH, CAR_HEIGHT, TILE_SIZE,
-    FROTTEMENT_AIR, TRACTION_BETON, TRACTION_HERBE, TRACTION_DESERT, TRACTION_GLACE, TRACTION_NEIGE
+    FROTTEMENT_AIR, TRACTION_BETON, TRACTION_HERBE, TRACTION_TERRE, TRACTION_GLACE, TRACTION_NEIGE
 )
 
 
@@ -54,8 +54,8 @@ class Car:
 
             if self.theme == "Canyon" : 
                             
-                self.vx += CAR_ACCELERATION * math.sin(angle_rad) * FROTTEMENT_AIR * TRACTION_DESERT
-                self.vy -= CAR_ACCELERATION * math.cos(angle_rad) * FROTTEMENT_AIR * TRACTION_DESERT
+                self.vx += CAR_ACCELERATION * math.sin(angle_rad) * FROTTEMENT_AIR * TRACTION_TERRE
+                self.vy -= CAR_ACCELERATION * math.cos(angle_rad) * FROTTEMENT_AIR * TRACTION_TERRE
 
             if self.theme == "Glace" : 
                             
@@ -91,8 +91,8 @@ class Car:
         
             if self.theme == "Canyon" : 
                                     
-                self.vx -= CAR_ACCELERATION * math.sin(angle_rad) * FROTTEMENT_AIR * TRACTION_DESERT
-                self.vy += CAR_ACCELERATION * math.cos(angle_rad) * FROTTEMENT_AIR * TRACTION_DESERT
+                self.vx -= CAR_ACCELERATION * math.sin(angle_rad) * FROTTEMENT_AIR * TRACTION_TERRE
+                self.vy += CAR_ACCELERATION * math.cos(angle_rad) * FROTTEMENT_AIR * TRACTION_TERRE
         
             if self.theme == "Glace" : 
                                     
