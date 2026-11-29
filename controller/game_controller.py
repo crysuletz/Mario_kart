@@ -95,11 +95,11 @@ class GameController:
         """Applique les commandes du joueur à la voiture (accélération, freinage et direction) selon les touches maintenues"""
         if player_input['accelerate']:
             car.accelerate()
-        elif player_input['freinage']:
+        if player_input['freinage']:
             car.freinage()
-        elif player_input['tourner_gauche']:
+        if player_input['tourner_gauche']:
             car.tourner_gauche()
-        elif player_input['tourner_droite']:
+        if player_input['tourner_droite']:
             car.tourner_droite()
 
     def render(self) -> None:
