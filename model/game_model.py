@@ -153,8 +153,8 @@ class GameModel:
 
         if theme == "Glace" :
 
-            dx = (car.x - 8 * TILE_SIZE) / (0.9 * TILE_SIZE)
-            dy = (car.y - 7 * TILE_SIZE) / (0.9 * TILE_SIZE)
+            dx = (car.x - 8 * TILE_SIZE) / (0.40 * TILE_SIZE)
+            dy = (car.y - 7 * TILE_SIZE) / (0.40 * TILE_SIZE)
             
             dans_lac = dx * dx + dy * dy <= 1
         
