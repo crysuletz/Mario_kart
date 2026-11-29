@@ -106,15 +106,14 @@ class GameView:
 
     def _draw_racing(self, model: GameModel) -> None:
         """dessine les cases du circuit puis la voiture"""
-
+        if model.circuit is None:
+            return
+            
         for row_idx, row in enumerate(model.circuit.grid):
             for col_idx, tile in enumerate(row):
                 sprite = tile.get_sprite(TILE_SIZE)
                 self.screen.blit(
                     sprite, (col_idx * TILE_SIZE, row_idx * TILE_SIZE))
-
-        if model.circuit is None:
-            return
 
         self._draw_decorations(model.circuit)
         
@@ -190,8 +189,6 @@ class GameView:
 
         surf, rect = model.car.get_rotated_sprite1()
         surf2, rect2 = model.car2.get_rotated_sprite2()
-        self.screen.blit(surf, rect)
-        self.screen.blit(surf2, rect2)
         self.screen.blit(surf, rect)
         self.screen.blit(surf2, rect2)
         self._draw_laps(model)
@@ -300,6 +297,17 @@ class GameView:
             """Fenêtre"""
             pygame.draw.rect(self.screen, (245, 211, 125), (118, 240, 15, 15))
 
+            """Cheminée sur le toit du chalet"""
+            pygame.draw.rect(self.screen, (115, 82, 69), (175, 188, 13, 25))
+
+            """Neige sur le haut de la cheminée"""
+            pygame.draw.line(self.screen, (245, 250, 252), (173, 188), (190, 188), 4)
+
+            """Nuages de fumée qui sortent de la cheminée"""
+            pygame.draw.circle(self.screen, (235, 241, 245), (181, 178), 5)
+            pygame.draw.circle(self.screen, (235, 241, 245), (188, 165), 7)
+            pygame.draw.circle(self.screen, (235, 241, 245), (182, 151), 5)
+
             """Dessine le lac gelé avec une forme irrégulière"""
             pygame.draw.polygon(self.screen, (49, 117, 151),
                 [
@@ -321,9 +329,12 @@ class GameView:
                     (466, 529), (462, 499)
                 ]
             )
+            """Ajoute des petits reflets blancs sur la glace"""
+            pygame.draw.line(self.screen, (225, 247, 255), (485, 487), (505, 480), 3)
+            pygame.draw.line(self.screen, (225, 247, 255), (523, 526), (540, 518), 3)
             
             """Ajoute quelques sapins"""
-            sapins = [(300, 250), (245, 390), (350, 500), (610, 390), (650, 575),]
+            sapins = [(270, 205), (245, 465), (350, 500), (710, 390), (650, 585), (120, 120), (500,345)]
             for x, y in sapins:
                 """Tronc du sapin"""
                 pygame.draw.rect(self.screen, (99, 87, 77), (x + 13, y + 34, 6, 12))
