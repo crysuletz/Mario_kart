@@ -158,9 +158,11 @@ class GameModel:
             
             dans_lac = dx * dx + dy * dy <= 1
         
+        """Vérifie si la voiture est sortie des limites du circuit"""
+        hors_circuit = self.circuit.get_tile_at_pixel(car.x, car.y) is None
 
-        # Retour au dernier checkpoint
-        if car.terrain == "void" or dans_lac:
+        """Retour au dernier checkpoint en cas de sortie ou d'obstacle"""
+        if hors_circuit or car.terrain == "void" or dans_lac:
 
             col, row = car.dernier_checkpoint
 
