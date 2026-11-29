@@ -99,6 +99,7 @@ class GameModel:
             direction = self.circuit.checkpoint_directions[old_band - 1]
             if self.good_side(tile_pos, checkpoint_band, direction):
                 self.race.pass_checkpoint(player, old_band)
+                car.dernier_checkpoint = tile_pos  # position du dernier checkpoint
 
         self.previous_band[player] = band
 
