@@ -1,4 +1,5 @@
 import pygame
+import pygame.time
 import math
 from constants import (
     CAR_ACCELERATION, CAR_ORIENTATION, CAR_WIDTH, CAR_HEIGHT, TILE_SIZE,
@@ -29,7 +30,7 @@ class Car:
         
         self.boost_actif = False
         self.debut_boost = 0
-        self.duree_boost = 2000
+        self.duree_boost = 5000
 
         self.sprite1 = self.build_sprite1()
         self.sprite2 = self.build_sprite2()
@@ -164,8 +165,8 @@ class Car:
                 self.boost_actif = False
 
         if self.boost_actif:
-            self.x += self.vx * 1.5
-            self.y += self.vy * 1.5
+            self.x += self.vx * 2.5
+            self.y += self.vy * 2.5
 
         else:
             self.x += self.vx
