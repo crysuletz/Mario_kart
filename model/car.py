@@ -1,5 +1,4 @@
 import pygame
-import pygame.time
 import math
 from constants import (
     CAR_ACCELERATION, CAR_ORIENTATION, CAR_WIDTH, CAR_HEIGHT, TILE_SIZE,
@@ -156,13 +155,6 @@ class Car:
     def boost_voiture(self) -> None :
         
         """Fais accélérer les voitures quand elle passe sur une case Boost"""
-
-        self.boost_actif = True 
-        self.debut_boost = pygame.time.get_ticks() # fonction de Pygame qui renvoie le temps écoulé en millisecondes
-
-        if self.boost_actif:
-            if pygame.time.get_ticks() - self.debut_boost >= self.duree_boost:
-                self.boost_actif = False
 
         if self.boost_actif:
             self.x += self.vx * 2.5
