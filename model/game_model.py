@@ -175,7 +175,7 @@ class GameModel:
             car.terrain = "road"
             car.ancienne_case = (col, row)
 
-     def check_boost(self, car) -> None:
+    def check_boost(self, car) -> None:
 
         """Vérifie qu"une fois sur la case BOOST, la voiture accélère"""
 
