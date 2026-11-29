@@ -28,8 +28,6 @@ class Car:
         self.traction: float = 1.0 # traction initiale
         
         self.boost_actif = False
-        self.debut_boost = 0
-        self.duree_boost = 5000
 
         self.sprite1 = self.build_sprite1()
         self.sprite2 = self.build_sprite2()
