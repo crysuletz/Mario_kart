@@ -193,6 +193,10 @@ class GameModel:
 
         if self.state != GameState.RACING or self.circuit is None:
             return
+        #position des voitures
+        self.update_car(self.car)
+        self.update_car(self.car2)
+        
         #position des voitures sur les boosts
         self.check_boost(self.car)
         self.check_boost(self.car2)
