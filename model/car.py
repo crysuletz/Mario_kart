@@ -137,7 +137,7 @@ class Car:
         self.vx -= frottement * vitesse_perpendiculaire * ex
         self.vy -= frottement * vitesse_perpendiculaire * ey
 
-    def update_position(self) -> None:
+    def update_position(self, frottement) -> None:
 
         """Definition de la position de la voiture"""
 
