@@ -141,28 +141,29 @@ class GameModel:
         
         """Vérifie qu"une fois sur un obstacle, la voiture retourne au point de départ"""
 
-        dans_lac = False
+        dans_lac_campagne = False
+        dans_lac_glace = False
         theme = self.circuit_names[self.selected_circuit]
 
         if theme == "Campagne":
 
-            dx = (car.x - 606.5) / 67.5
-            dy = (car.y - 498.5) / 38.5
+            dx1 = (car.x - 606.5) / 67.5
+            dy1 = (car.y - 498.5) / 38.5
 
-            dans_lac = dx * dx + dy * dy <= 1
+            dans_lac_campagne = dx1 * dx1 + dy1 * dy1 <= 1
 
         if theme == "Glace" :
 
-            dx = (car.x - 8 * TILE_SIZE) / (0.40 * TILE_SIZE)
-            dy = (car.y - 7 * TILE_SIZE) / (0.40 * TILE_SIZE)
-            
-            dans_lac = dx * dx + dy * dy <= 1
+            dx2 = (car.x - 512) / 59
+            dy2 = (car.y - 512) / 50
+
+            dans_lac_glace = dx2 * dx2 + dy2 * dy2 <= 1
         
         """Vérifie si la voiture est sortie des limites du circuit"""
         hors_circuit = self.circuit.get_tile_at_pixel(car.x, car.y) is None
 
         """Retour au dernier checkpoint en cas de sortie ou d'obstacle"""
-        if hors_circuit or car.terrain == "void" or dans_lac:
+        if hors_circuit or car.terrain == "void" or dans_lac_campagne or dans_lac_glace :
 
             col, row = car.dernier_checkpoint
 
