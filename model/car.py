@@ -1,7 +1,7 @@
 import pygame
 import math
 from constants import (
-    CAR_ACCELERATION, CAR_ORIENTATION, CAR_WIDTH, CAR_HEIGHT, TILE_SIZE,
+    CAR_ACCELERATION, VITESSE_MAX, CAR_ORIENTATION, CAR_WIDTH, CAR_HEIGHT, TILE_SIZE,
     FROTTEMENT_AIR, TRACTION_BETON, TRACTION_HERBE, TRACTION_TERRE, TRACTION_GLACE, TRACTION_NEIGE
 )
 
@@ -67,7 +67,14 @@ class Car:
             self.vy -= CAR_ACCELERATION * math.cos(angle_rad) * FROTTEMENT_AIR * TRACTION_GLACE
         
 
-        self.speed = math.hypot(self.vx, self.vy) # norme du vecteur vitesse
+        self.speed = math.hypot(self.vx, self.vy)  # norme du vecteur vitesse
+
+        if self.speed > VITESSE_MAX:
+
+            self.vx *= VITESSE_MAX / self.speed
+            self.vy *= VITESSE_MAX / self.speed
+
+            self.speed = VITESSE_MAX
 
     def freinage(self) -> None:
 
@@ -103,8 +110,14 @@ class Car:
             self.vx -= CAR_ACCELERATION * math.sin(angle_rad) * FROTTEMENT_AIR * TRACTION_GLACE
             self.vy += CAR_ACCELERATION * math.cos(angle_rad) * FROTTEMENT_AIR * TRACTION_GLACE
                 
-        
         self.speed = math.hypot(self.vx, self.vy) # norme du vecteur vitesse
+
+        if self.speed > VITESSE_MAX:
+        
+            self.vx *= VITESSE_MAX / self.speed
+            self.vy *= VITESSE_MAX / self.speed
+        
+            self.speed = VITESSE_MAX
 
     def tourner_gauche(self) -> None:
 
