@@ -14,3 +14,6 @@
 - Boosts : détection du passage sur une case boost et augmentation temporaire de la vitesse de la voiture dans la direction de son orientation.
 - Gestion des obstacles : détection des zones dangereuses (lacs) et repositionnement de la voiture au dernier checkpoint.
 - Gestion des deux joueurs : association des touches Pygame (K_UP, K_DOWN, K_LEFT, K_RIGHT, etc.) aux différentes actions des voitures, permettant aux deux joueurs de contrôler indépendamment leur véhicule + application indépendante des comportements physiques et des boosts à chacune des voitures.
+
+Le recours à une IA a été utilisé pour comprendre la physique derrière une voiture qui dérape et pour écrire la fonction `frottement transversale`, la nouvelle fonction `update_position` avec l'introduction de `frottement transversale`  ainsi que la fonction qui permet de renvoyer au dernier checkpoint lorsqu'on se trouve en dehors du cadre du circuit ou dans le lac `check_obstacle`. 
+J'ai notamment eu recours à l'IA pour comprendre l'utilisation de certaines fonctions au commencement du projet et débloquer les moments où je n'arrivais plus à avancer (au moment de la création du dérapage des voitures). 
