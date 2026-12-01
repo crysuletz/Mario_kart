@@ -15,6 +15,9 @@ class GameView:
         """garde l'écran et choisit la police pour écrire le texte"""
         self.screen = screen
         self.font = pygame.font.SysFont("Arial", 24)
+        # image de fond du menu
+        self.fond_menu = pygame.image.load("images/fond_menu.jpg")
+        self.fond_menu = pygame.transform.scale(self.fond_menu, (WINDOW_WIDTH, WINDOW_HEIGHT))
 
     def draw(self, model: GameModel) -> None:
         """efface l'écran puis le redessine selon l'état du jeu"""
@@ -86,12 +89,19 @@ class GameView:
 
     def _draw_menu(self, model: GameModel) -> None:
         """dessine le menu avec le titre et les boutons jouer et quitter"""
+        # on affiche le fond en premier, puis le reste par-dessus
+        self.screen.blit(self.fond_menu, (0, 0))
         cx = WINDOW_WIDTH // 2
 
+        # titre en haut au milieu
         title_surf = self.font.render(
             "Jeu de course 2D", True, COLOR_ACCENT)
-        self.screen.blit(title_surf, title_surf.get_rect(center=(cx, 160)))
-
+        # cadre fonce derrière le titre pour mieux le lire
+        title_rect = pygame.Rect(cx - 160, 205, 320, 60)
+        pygame.draw.rect(self.screen, COLOR_PANEL, title_rect, border_radius=8)
+        pygame.draw.rect(self.screen, COLOR_PANEL_BORDER, title_rect, 2, border_radius=8)
+        self.screen.blit(title_surf, title_surf.get_rect(center=title_rect.center))
+        
         options = [("JOUER (Entrée)", GameState.RACING),
                    ("QUITTER (Échap)", None)]
         for i, (label, _) in enumerate(options):
