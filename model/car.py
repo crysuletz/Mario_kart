@@ -25,7 +25,6 @@ class Car:
         self.dernier_checkpoint = (start_col, start_row)   #  position de la voiture au dernier checkpoint, initialement la ligne de départ
         self.terrain: str = "road" 
         self.theme: str = "Campagne"
-        self.traction: float = 1.0 # traction initiale
         
         self.boost_actif = False
 
