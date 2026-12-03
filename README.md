@@ -41,11 +41,11 @@ Le jeu se joue à deux sur un même clavier.
 Le projet suit une architecture MVC (Modèle, Vue, Contrôleur) :
 
 - model: circuits et terrains, voitures, règles de course et coordination du jeu.
-— view: affichage des menus, voitures, circuits, décors et informations de course.
+- view: affichage des menus, voitures, circuits, décors et informations de course.
 - controller: gestion des touches et des événements du jeu.
-— constants : dimensions, couleurs et paramètres du jeu.
+- constants : dimensions, couleurs et paramètres du jeu.
 - main : point d’entrée de l’application.
-— requirements : liste des bibliothèques nécessaires au fonctionnement du jeu (ici seulement pygame-ce).
+- requirements : liste des bibliothèques nécessaires au fonctionnement du jeu (ici seulement pygame-ce.
 - README : présentation du projet, instructions d’installation et d’utilisation, et répartition du travail.
 
 ## Contributrices
