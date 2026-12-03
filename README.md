@@ -2,16 +2,18 @@
 
 Mario Kart 2D est un jeu de course à deux joueurs sur le même clavier, développé en Python avec Pygame et inspiré de Mario Kart et Trackmania. Ce projet a été réalisé à partir d’un code de départ fourni par notre professeur, que nous avons ensuite complété et personnalisé. Le but est de terminer trois tours avant son adversaire, en franchissant les checkpoints dans l’ordre.
 Le jeu propose trois circuits de difficultés différentes, comprenant chacun quatre checkpoints, deux boosts et une ligne d’arrivée :
--Campagne (facile)
-—Canyon (moyen)
--Glace (difficile)
+
+- Campagne (facile)
+— Canyon (moyen)
+- Glace (difficile)
+
 Chaque type de terrain influence différemment la conduite, notamment l’adhérence et le dérapage.
 
 ## Prérequis
 
--Python 3
-—pip
--pygam—ce
+- Python 3
+— pip
+- pygam—ce
 
 ## Installation et Utilisation 
 
@@ -27,22 +29,24 @@ Chaque type de terrain influence différemment la conduite, notamment l’adhér
     source .venv/bin/activate 
     pip install -r requirements.txt
     python main.py 
+
 Dans les menus, les flèches haut/bas permettent de choisir un circuit, Entrée pour valider et Échap pour revenir au menu ou quitter selon l’écran.
 Le jeu se joue à deux sur un même clavier.
-—Joueur 1 : Selon le type de clavier, pour accélérer, il faut appuyer sur la touche Z ou W. La touche S permet de reculer ou freiner. Pour tourner à gauche, il faut utiliser Q ou A, et pour tourner à droite, la touche D.
--Joueur 2 : Les déplacements se font avec les flèches du clavier. La flèche du haut permet d’accélérer, celle du bas de reculer ou freiner et, les flèches gauche et droite permettent de tourner dans la direction souhaitée.
+
+— Joueur 1 : Selon le type de clavier, pour accélérer, il faut appuyer sur la touche Z ou W. La touche S permet de reculer ou freiner. Pour tourner à gauche, il faut utiliser Q ou A, et pour tourner à droite, la touche D.
+- Joueur 2 : Les déplacements se font avec les flèches du clavier. La flèche du haut permet d’accélérer, celle du bas de reculer ou freiner et, les flèches gauche et droite permettent de tourner dans la direction souhaitée.
 
 ## Organisation du code
 
 Le projet suit une architecture MVC (Modèle, Vue, Contrôleur) :
 
--model: circuits et terrains, voitures, règles de course et coordination du jeu.
-—view: affichage des menus, voitures, circuits, décors et informations de course.
--controller: gestion des touches et des événements du jeu.
-—constants : dimensions, couleurs et paramètres du jeu.
--main : point d’entrée de l’application.
-—requirements : liste des bibliothèques nécessaires au fonctionnement du jeu (ici seulement pygame-ce).
--README : présentation du projet, instructions d’installation et d’utilisation, et répartition du travail.
+- model: circuits et terrains, voitures, règles de course et coordination du jeu.
+— view: affichage des menus, voitures, circuits, décors et informations de course.
+- controller: gestion des touches et des événements du jeu.
+— constants : dimensions, couleurs et paramètres du jeu.
+- main : point d’entrée de l’application.
+— requirements : liste des bibliothèques nécessaires au fonctionnement du jeu (ici seulement pygame-ce).
+- README : présentation du projet, instructions d’installation et d’utilisation, et répartition du travail.
 
 ## Contributrices
 
@@ -76,15 +80,15 @@ J'ai notamment eu recours à l'IA pour comprendre l'utilisation de certaines fon
 
 ## Partie de Sarah : les circuits et décors
 
--Création des circuits : réalisation de trois circuits différents, Campagne, Canyon et Glace, avec des tracés et des environnements personnalisés
-—Construction des cartes : utilisation de grilles de 16 colonnes et 12 lignes, composées de cases représentant les différents terrains (route, herbe, terre, glace et vide)
--Gestion des terrains : définition des types de terrain et personnalisation de leurs couleurs et motifs selon le circuit sélectionné
-—Checkpoints et boosts : placement de quatre checkpoints et de deux boosts sur chaque circuit 
--Départ et arrivée : définition des emplacements de la ligne d’arrivée
-—Décorations des circuits : ajout d’éléments graphiques avec Pygame : grange, arbres, fleurs, étang, cactus, rochers, tour de guet, chalet enneigé, sapins et lac gelé
--Amélioration des circuits : répartition des zones glacées et des passages en terre sur le circuit Glace, et présence de zones sableuses et de terre dans Canyon pour varier la conduite. 
-—Sorties de circuit : ajout d’une vérification des limites de la grille dans game_model.py, en complément du système de réapparition des voitures au dernier checkpoint.
--Readme : rédaction et mise en forme du fichier avec la présentation du projet, les instructions d’installation et d’utilisation ainsi que l’organisation du code, à l’exception des parties rédigées par Cristiana et Sachelia.
+- Création des circuits : réalisation de trois circuits différents, Campagne, Canyon et Glace, avec des tracés et des environnements personnalisés
+— Construction des cartes : utilisation de grilles de 16 colonnes et 12 lignes, composées de cases représentant les différents terrains (route, herbe, terre, glace et vide)
+- Gestion des terrains : définition des types de terrain et personnalisation de leurs couleurs et motifs selon le circuit sélectionné
+— Checkpoints et boosts : placement de quatre checkpoints et de deux boosts sur chaque circuit 
+- Départ et arrivée : définition des emplacements de la ligne d’arrivée
+— Décorations des circuits : ajout d’éléments graphiques avec Pygame : grange, arbres, fleurs, étang, cactus, rochers, tour de guet, chalet enneigé, sapins et lac gelé
+- Amélioration des circuits : répartition des zones glacées et des passages en terre sur le circuit Glace, et présence de zones sableuses et de terre dans Canyon pour varier la conduite. 
+— Sorties de circuit : ajout d’une vérification des limites de la grille dans game_model.py, en complément du système de réapparition des voitures au dernier checkpoint.
+- Readme : rédaction et mise en forme du fichier avec la présentation du projet, les instructions d’installation et d’utilisation ainsi que l’organisation du code, à l’exception des parties rédigées par Cristiana et Sachelia.
 Pour ma partie du projet, j'ai utilisé ChatGPT comme outil d'aide pendant le développement. Il m'a aidée à comprendre certaines consignes et à réfléchir à l'organisation des circuits et au placement des décors, à partir des croquis que j'avais réalisés. Pour l'écriture du code, il m'a proposé des portions de code en python avec pygame, pour la construction des décors et certaines modifications, que j'ai ensuite relues, testées et adaptées au projet. Je l'ai également utilisé pour comprendre des messages d'erreur, résoudre certains problèmes d'affichage et de placement, et reformuler des commentaires et des docstrings pour qu'ils soient plus clairs.
 
 ## Crédits
