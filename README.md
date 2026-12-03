@@ -4,7 +4,7 @@ Mario Kart 2D est un jeu de course à deux joueurs sur le même clavier, dévelo
 Le jeu propose trois circuits de difficultés différentes, comprenant chacun quatre checkpoints, deux boosts et une ligne d’arrivée :
 
 - Campagne (facile)
-— Canyon (moyen)
+- Canyon (moyen)
 - Glace (difficile)
 
 Chaque type de terrain influence différemment la conduite, notamment l’adhérence et le dérapage.
@@ -12,7 +12,7 @@ Chaque type de terrain influence différemment la conduite, notamment l’adhér
 ## Prérequis
 
 - Python 3
-— pip
+- pip
 - pygam—ce
 
 ## Installation et Utilisation 
@@ -33,7 +33,7 @@ Chaque type de terrain influence différemment la conduite, notamment l’adhér
 Dans les menus, les flèches haut/bas permettent de choisir un circuit, Entrée pour valider et Échap pour revenir au menu ou quitter selon l’écran.
 Le jeu se joue à deux sur un même clavier.
 
-— Joueur 1 : Selon le type de clavier, pour accélérer, il faut appuyer sur la touche Z ou W. La touche S permet de reculer ou freiner. Pour tourner à gauche, il faut utiliser Q ou A, et pour tourner à droite, la touche D.
+- Joueur 1 : Selon le type de clavier, pour accélérer, il faut appuyer sur la touche Z ou W. La touche S permet de reculer ou freiner. Pour tourner à gauche, il faut utiliser Q ou A, et pour tourner à droite, la touche D.
 - Joueur 2 : Les déplacements se font avec les flèches du clavier. La flèche du haut permet d’accélérer, celle du bas de reculer ou freiner et, les flèches gauche et droite permettent de tourner dans la direction souhaitée.
 
 ## Organisation du code
@@ -89,6 +89,7 @@ J'ai notamment eu recours à l'IA pour comprendre l'utilisation de certaines fon
 - Amélioration des circuits : répartition des zones glacées et des passages en terre sur le circuit Glace, et présence de zones sableuses et de terre dans Canyon pour varier la conduite. 
 — Sorties de circuit : ajout d’une vérification des limites de la grille dans game_model.py, en complément du système de réapparition des voitures au dernier checkpoint.
 - Readme : rédaction et mise en forme du fichier avec la présentation du projet, les instructions d’installation et d’utilisation ainsi que l’organisation du code, à l’exception des parties rédigées par Cristiana et Sachelia.
+
 Pour ma partie du projet, j'ai utilisé ChatGPT comme outil d'aide pendant le développement. Il m'a aidée à comprendre certaines consignes et à réfléchir à l'organisation des circuits et au placement des décors, à partir des croquis que j'avais réalisés. Pour l'écriture du code, il m'a proposé des portions de code en python avec pygame, pour la construction des décors et certaines modifications, que j'ai ensuite relues, testées et adaptées au projet. Je l'ai également utilisé pour comprendre des messages d'erreur, résoudre certains problèmes d'affichage et de placement, et reformuler des commentaires et des docstrings pour qu'ils soient plus clairs.
 
 ## Crédits
